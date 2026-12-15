@@ -33,11 +33,31 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 
 /* menu bar (phone column and phone canvas pages) */
 .topnav{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:nowrap}
-.topnav a{font-family:'p22-folk-art-stitch','Courier Prime',monospace;font-size:min(26px,6vw);white-space:nowrap;line-height:1.1;color:#93FF0E;text-decoration:none}
+.topnav a{font-family:'p22-folk-art-stitch','Courier Prime',monospace;font-size:min(26px,6.4vw);white-space:nowrap;line-height:1.1;color:#93FF0E;text-decoration:none}
 .topnav a:hover,.topnav a[aria-current="page"]{color:#F15152}
-/* Work page on phones: menu stays pinned above the folders */
-.nav-canvas{position:fixed;top:0;left:0;right:0;z-index:500;background:#fff;padding:12px 16px 10px}
+/* menu bar: evenly spaced on every page; pinned on the Work page */
+.nav-desk{position:absolute;top:0;left:0;right:0;z-index:500;height:calc(100px * var(--zd,1));box-sizing:border-box;
+  padding:0 calc(60px * var(--zd,1));align-items:center}
+.nav-desk a{font-size:calc(48px * var(--zd,1))}
+.nav-canvas{position:absolute;top:0;left:0;right:0;z-index:500;padding:12px 16px 10px}
+.nav-pinned{position:fixed;background:#fff}
 @media (min-width:768px){.topnav.nav-canvas{display:none}}
+@media (max-width:767px){.topnav.nav-desk{display:none}}
+@media (max-width:999px){.flow-page .topnav.nav-desk{display:none}}
+
+/* popup windows */
+.w-popup{user-select:none;-webkit-user-select:none}
+.w-popup img{display:block;width:100%;height:100%;pointer-events:none}
+.w-popup .pp-drag{position:absolute;left:0;right:0;top:0;cursor:grab;touch-action:none}
+.w-popup.is-dragging .pp-drag{cursor:grabbing}
+.w-popup .pp-btn{position:absolute;display:block;padding:0;margin:0;border:0;background:transparent;cursor:pointer;z-index:2;border-radius:3px}
+.w-popup .pp-btn:hover{background:rgba(255,255,255,.18)}
+.w-popup .pp-btn:active{background:rgba(0,0,0,.12)}
+.w-popup .pp-btn:focus-visible{outline:2px solid #F15152;outline-offset:1px}
+.w-popup.is-closing{transition:opacity .25s ease,transform .25s ease;opacity:0!important;transform:scale(.96)}
+
+/* repeated background graphic */
+.w-tile{pointer-events:none}
 .w-btn[aria-current="page"]:hover{opacity:.85}
 
 /* single-column layout */
