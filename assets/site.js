@@ -1,11 +1,14 @@
 (function () {
   var root = document.documentElement;
 
-  /* Scale the 1024px desktop canvas (between 75% and 125%) and the 320px phone canvas to the window */
+  /* Scale each canvas (desktop 1024px, phone 320px) within limits, then spread its contents across any extra width */
   function zoom() {
     var w = root.clientWidth || innerWidth;
-    root.style.setProperty('--zd', Math.min(Math.max(w, 768), 1280) / 1024);
-    root.style.setProperty('--zm', w / 320);
+    var zd = Math.min(Math.max(w / 1024, 0.75), 1.25), zm = Math.min(Math.max(w / 320, 1), 1.4);
+    root.style.setProperty('--zd', zd);
+    root.style.setProperty('--sxd', Math.max(1, w / zd / 1024));
+    root.style.setProperty('--zm', zm);
+    root.style.setProperty('--sxm', Math.max(1, w / zm / 320));
   }
   zoom();
   addEventListener('resize', zoom);

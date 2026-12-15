@@ -11,8 +11,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,Arial,sans-serif;color:#282828;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:#A2A2A2}
 
-.pg{position:relative;z-index:1;width:1024px;margin:0 auto;overflow:hidden;zoom:var(--zd,1)}
-.pg-m{width:320px;zoom:var(--zm,1)}
+.pg{position:relative;z-index:1;width:calc(1024px * var(--sxd,1));margin:0 auto;overflow:hidden;zoom:var(--zd,1)}
+.pg-m{width:calc(320px * var(--sxm,1));zoom:var(--zm,1)}
 .fx{position:fixed;inset:0;pointer-events:none;z-index:400}
 .fx-anchor{position:absolute;width:0;height:0}
 .fx-inner{position:absolute;left:0;top:0;width:0;height:0}
@@ -32,14 +32,16 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 }
 
 /* menu bar (phone column and phone canvas pages) */
-.topnav{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.topnav a{font-family:'p22-folk-art-stitch','Courier Prime',monospace;font-size:30px;line-height:1.1;color:#93FF0E;text-decoration:none}
+.topnav{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:nowrap}
+.topnav a{font-family:'p22-folk-art-stitch','Courier Prime',monospace;font-size:min(26px,6vw);white-space:nowrap;line-height:1.1;color:#93FF0E;text-decoration:none}
 .topnav a:hover,.topnav a[aria-current="page"]{color:#F15152}
-.nav-canvas{padding:14px 18px 0}
+/* Work page on phones: menu stays pinned above the folders */
+.nav-canvas{position:fixed;top:0;left:0;right:0;z-index:500;background:#fff;padding:12px 16px 10px}
+@media (min-width:768px){.topnav.nav-canvas{display:none}}
 .w-btn[aria-current="page"]:hover{opacity:.85}
 
 /* single-column layout */
-.flow{max-width:720px;margin:0 auto;padding:16px 18px 48px;box-sizing:border-box}
+.flow{max-width:860px;margin:0 auto;padding:16px 18px 48px;box-sizing:border-box}
 .flow .nav-flow{margin-bottom:18px}
 .flow .w{position:relative;left:auto;top:auto}
 .flow .fb-r{display:flex;justify-content:flex-end}
