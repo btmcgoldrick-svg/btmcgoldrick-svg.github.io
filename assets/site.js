@@ -1,10 +1,10 @@
 (function () {
   var root = document.documentElement;
 
-  /* Scale the 1024px desktop canvas and 320px phone canvas to the window, as Readymag does */
+  /* Scale the 1024px desktop canvas (between 75% and 125%) and the 320px phone canvas to the window */
   function zoom() {
     var w = root.clientWidth || innerWidth;
-    root.style.setProperty('--zd', Math.min(w, 3600) / 1024);
+    root.style.setProperty('--zd', Math.min(Math.max(w, 768), 1280) / 1024);
     root.style.setProperty('--zm', w / 320);
   }
   zoom();

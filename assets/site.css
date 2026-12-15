@@ -2,8 +2,9 @@
 @font-face{font-family:'Space Mono';src:url(/assets/fonts/space-mono-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Space Mono';src:url(/assets/fonts/space-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Syne Mono';src:url(/assets/fonts/syne-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-/* Free stand-in for the Adobe heading font used on Readymag */
-@font-face{font-family:'scrp';src:url(/assets/fonts/courier-prime-latin-700-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+/* Heading font: P22 Folk Art Stitch from Adobe Fonts (loaded in each page's <head>).
+   Courier Prime Bold is the fallback if Adobe's service is unavailable. */
+@font-face{font-family:'Courier Prime';src:url(/assets/fonts/courier-prime-latin-700-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 
 html,body{margin:0;padding:0;background:#fff}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -20,8 +21,38 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 .fx-shared{width:0;height:0;pointer-events:none;z-index:2}
 .fx .w{pointer-events:auto}
 
+/* Home and Work keep their designed phone layouts below 768px;
+   every other page switches to a single readable column below 1000px */
 @media (max-width:767px){.pg-d,.fx-d{display:none}}
-@media (min-width:768px){.pg-m,.fx-m{display:none}}
+@media (min-width:768px){.pg-m,.fx-m,.nav-canvas{display:none}}
+.flow{display:none}
+@media (max-width:999px){
+  .flow-page .pg-d,.flow-page .fx-d{display:none}
+  .flow-page .flow{display:block}
+}
+
+/* menu bar (phone column and phone canvas pages) */
+.topnav{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.topnav a{font-family:'p22-folk-art-stitch','Courier Prime',monospace;font-size:30px;line-height:1.1;color:#93FF0E;text-decoration:none}
+.topnav a:hover,.topnav a[aria-current="page"]{color:#F15152}
+.nav-canvas{padding:14px 18px 0}
+.w-btn[aria-current="page"]:hover{opacity:.85}
+
+/* single-column layout */
+.flow{max-width:720px;margin:0 auto;padding:16px 18px 48px;box-sizing:border-box}
+.flow .nav-flow{margin-bottom:18px}
+.flow .w{position:relative;left:auto;top:auto}
+.flow .fb-r{display:flex;justify-content:flex-end}
+.flow .fr{display:flex;gap:12px;align-items:flex-start}
+.flow .fr-wrap{flex-wrap:wrap;column-gap:18px;row-gap:8px;align-items:center}
+.flow .fc{min-width:0}
+.flow .fi-float{float:right;width:42%;margin:0 0 8px 12px}
+.flow .w-text p{overflow-wrap:anywhere}
+.flow .w-ss .ss-dots{margin-top:8px}
+.flow .w-pic img{height:auto}
+.f-btn{display:inline-block;text-decoration:none;line-height:1.1}
+.f-btn:hover{color:var(--hc)!important}
+.flow .fb::after,.flow .fr::after{content:"";display:table;clear:both}
 
 .w{position:absolute;box-sizing:border-box}
 .w-pic img{display:block;width:100%;height:100%}
@@ -55,4 +86,4 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 @media (prefers-reduced-motion:reduce){.w-ss .ss-track{transition:none}}
 
 /* Readymag text styles */
-.w-text .style-107390ea-7e17-4ee6-975a-a74b2cde3993{font-family:'Syne Mono',monospace;font-size:23px;line-height:28px;color:rgb(79,100,111);font-weight:400;font-style:normal;text-align:left}.w-text .style-af0d063a-35b3-40b5-8c0e-a7c8f72afca0{font-family:'Space Mono',monospace;font-size:14px;line-height:18px;color:rgba(34,34,34,0.5);font-weight:400;font-style:normal;text-align:left}.w-text .style-b7111b3d-6d30-410f-86a2-9cce961ceff6{font-family:'scrp','Courier Prime',monospace;letter-spacing:-0.06em;font-size:49px;line-height:48px;color:rgb(147,255,14);font-weight:400;font-style:normal;text-align:center}.w-text .style-ee50aa0d-8778-47df-87f1-c1fdeb2fa051{font-family:'smhb',sans-serif;font-size:34px;line-height:33px;color:rgb(147,255,14);font-weight:400;font-style:normal;text-align:center}.w-text .style-20117849-1dd0-40a2-89b7-fc4c6cefcda4{font-family:'Space Mono',monospace;font-size:6px;line-height:8px;color:rgba(34,34,34,0.5);font-weight:400;font-style:normal;text-align:left}.w-text .style-b3c9c8a7-3026-4f17-99fd-f23007a5b3c6{font-family:'Syne Mono',monospace;font-size:18px;line-height:28px;color:rgb(79,100,111);font-weight:400;font-style:normal;text-align:left}
+.w-text .style-107390ea-7e17-4ee6-975a-a74b2cde3993{font-family:'Syne Mono',monospace;font-size:23px;line-height:28px;color:rgb(79,100,111);font-weight:400;font-style:normal;text-align:left}.w-text .style-af0d063a-35b3-40b5-8c0e-a7c8f72afca0{font-family:'Space Mono',monospace;font-size:14px;line-height:18px;color:rgba(34,34,34,0.5);font-weight:400;font-style:normal;text-align:left}.w-text .style-b7111b3d-6d30-410f-86a2-9cce961ceff6{font-family:'p22-folk-art-stitch','Courier Prime',monospace;font-size:49px;line-height:48px;color:rgb(147,255,14);font-weight:400;font-style:normal;text-align:center}.w-text .style-ee50aa0d-8778-47df-87f1-c1fdeb2fa051{font-family:'smhb',sans-serif;font-size:34px;line-height:33px;color:rgb(147,255,14);font-weight:400;font-style:normal;text-align:center}.w-text .style-20117849-1dd0-40a2-89b7-fc4c6cefcda4{font-family:'Space Mono',monospace;font-size:6px;line-height:8px;color:rgba(34,34,34,0.5);font-weight:400;font-style:normal;text-align:left}.w-text .style-b3c9c8a7-3026-4f17-99fd-f23007a5b3c6{font-family:'Syne Mono',monospace;font-size:18px;line-height:28px;color:rgb(79,100,111);font-weight:400;font-style:normal;text-align:left}
