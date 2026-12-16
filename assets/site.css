@@ -56,6 +56,12 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
   padding:0 calc(60px * var(--zd,1)) calc(8px * var(--zd,1));align-items:flex-end}
 .nav-desk a,.nav-desk .nav-tog{font-size:calc(48px * var(--zd,1))}
 .nav-desk .nav-links{align-self:flex-end}
+/* desktop, menu open: the folder stands alone and every item is spaced equally across the bar */
+.nav-desk.open{justify-content:space-between}
+.nav-desk.open .nav-tog-txt{display:none}
+.nav-desk.open .nav-links{display:contents}
+.nav-desk.open .nav-links a{animation:navin .22s ease-out both}
+@media (prefers-reduced-motion:reduce){.nav-desk.open .nav-links a{animation:none}}
 .nav-canvas{position:absolute;top:0;left:0;right:0;z-index:500;padding:12px 16px 10px}
 .nav-pinned{position:fixed;background:#fff}
 @media (min-width:768px){.topnav.nav-canvas{display:none}}
