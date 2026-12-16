@@ -141,7 +141,7 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 
 /* current section: a small non-functional window around the menu word, like the homepage popups */
 .topnav a[aria-current="page"]{position:relative;z-index:0}
-.nav-win{position:absolute;left:-.3em;right:-.3em;top:-.66em;bottom:-.16em;z-index:-1;pointer-events:none;
+.nav-win{position:absolute;left:-.3em;right:-.3em;top:-.5em;bottom:-.14em;z-index:-1;pointer-events:none;
   background:#F8F8F8;border:1px solid #6CBC0A;box-shadow:0 .05em .2em rgba(0,0,0,.28)}
 .nw-bar{position:absolute;left:0;right:0;top:0;height:2.3em;font:400 .2em/1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   background:#93FF0E;color:#1b1b1b;display:flex;align-items:center;justify-content:space-between;padding:0 .7em;letter-spacing:0}
