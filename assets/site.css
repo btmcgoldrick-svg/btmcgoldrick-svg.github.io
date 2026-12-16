@@ -111,17 +111,18 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 /* CV: aligned two-column list */
 .doc-nav{display:none}
 @media (max-width:999px){.doc-nav{display:block;padding:16px 18px 0}}
-.doc{box-sizing:border-box;max-width:calc(1280px * var(--zd,1));padding:calc(130px * var(--zd,1)) calc(76px * var(--zd,1)) calc(80px * var(--zd,1));
-  font-size:calc(14px * var(--zd,1))}
+.doc{box-sizing:border-box;padding:calc(130px * var(--zd,1)) calc(76px * var(--zd,1)) calc(80px * var(--zd,1));
+  /* largest size at which the longest entry still fits on one line */
+  font-size:min(calc(14px * var(--zd,1)), calc((100vw - 152px * var(--zd,1)) / 84))}
 .cv-sec{margin:0 0 2.2em}
-.cv-h{font:400 calc(23px * var(--zd,1))/1.2 'Syne Mono',monospace;color:#4F646F;margin:0 0 .9em}
-.cv-row{display:grid;grid-template-columns:11.5em 1fr;column-gap:1.4em;margin:0 0 .85em;align-items:baseline}
+.cv-h{font:400 1.64em/1.2 'Syne Mono',monospace;color:#4F646F;margin:0 0 .9em}
+.cv-row{display:grid;grid-template-columns:11.2em 1fr;column-gap:1.4em;margin:0 0 .85em;align-items:baseline}
 .cv-date{font-family:'p22-folk-art-stitch','Courier Prime',monospace;color:rgba(34,34,34,.5);white-space:nowrap}
 .doc .w-text{position:static;font-size:inherit;line-height:1.35}
 .doc .w-text p{font-size:inherit!important;line-height:1.35!important;padding:0!important}
 @media (max-width:999px){
   .doc{padding:20px 18px 48px;font-size:13px;max-width:860px;margin:0 auto}
-  .cv-h{font-size:20px}
+  .cv-h{font-size:1.54em}
   .cv-row{grid-template-columns:7.4em 1fr;column-gap:.9em}
   .cv-date{white-space:normal}
 }

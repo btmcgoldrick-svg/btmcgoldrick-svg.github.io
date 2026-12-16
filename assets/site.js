@@ -9,6 +9,8 @@
     root.style.setProperty('--sxd', Math.max(1, w / zd / 1024));
     root.style.setProperty('--zm', zm);
     root.style.setProperty('--sxm', Math.max(1, w / zm / 320));
+    root.style.setProperty('--vhd', innerHeight / zd);   // window height in desktop-canvas units
+    root.style.setProperty('--vhm', innerHeight / zm);   // window height in phone-canvas units
   }
   zoom();
   addEventListener('resize', zoom);
