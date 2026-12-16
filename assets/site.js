@@ -16,6 +16,14 @@
   addEventListener('resize', zoom);
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* menu: the current-section window pops open after a menu click */
+  try {
+    if (sessionStorage.getItem('navpop')) { sessionStorage.removeItem('navpop'); document.body.classList.add('nav-pop'); }
+  } catch (e) {}
+  document.querySelectorAll('.topnav a[href^="/"]').forEach(function (a) {
+    a.addEventListener('click', function () { try { sessionStorage.setItem('navpop', '1'); } catch (e) {} });
+  });
   var EASE = { 'ease-out': 'ease-out', 'ease-in': 'ease-in', 'ease-both': 'ease-in-out', 'linear': 'linear', 'ease': 'ease' };
 
   function layerOf(el) { return el.closest('.pg-m, .fx-m') ? 'm' : 'd'; }
