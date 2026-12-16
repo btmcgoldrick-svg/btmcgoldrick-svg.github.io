@@ -118,6 +118,7 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 .cv-h{font:400 1.64em/1.2 'Syne Mono',monospace;color:#4F646F;margin:0 0 .9em}
 .cv-row{display:grid;grid-template-columns:11.2em 1fr;column-gap:1.4em;margin:0 0 .85em;align-items:baseline}
 .cv-date{font-family:'p22-folk-art-stitch','Courier Prime',monospace;color:rgba(34,34,34,.5);white-space:nowrap}
+.cv-date span{white-space:nowrap}
 .doc .w-text{position:static;font-size:inherit;line-height:1.35}
 .doc .w-text p{font-size:inherit!important;line-height:1.35!important;padding:0!important}
 @media (max-width:999px){
