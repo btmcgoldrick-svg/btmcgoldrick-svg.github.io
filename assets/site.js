@@ -11,6 +11,7 @@
     root.style.setProperty('--sxm', Math.max(1, w / zm / 320));
     root.style.setProperty('--vhd', innerHeight / zd);   // window height in desktop-canvas units
     root.style.setProperty('--vhm', innerHeight / zm);   // window height in phone-canvas units
+    root.style.setProperty('--pshift', (innerHeight / zm / 2 - 346) + 'px');   // phone popups follow the centred wordmark
   }
   zoom();
   addEventListener('resize', zoom);
