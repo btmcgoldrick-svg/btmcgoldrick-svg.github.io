@@ -13,6 +13,7 @@ body{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Ub
 
 .pg{position:relative;z-index:1;width:calc(1024px * var(--sxd,1));margin:0 auto;overflow:hidden;zoom:var(--zd,1)}
 .pg-m{width:calc(320px * var(--sxm,1));zoom:var(--zm,1)}
+.home-page .pg-d{margin-top:calc(-1px * var(--hld,0))}
 .fx{position:fixed;inset:0;pointer-events:none;z-index:400}
 .fx-anchor{position:absolute;width:0;height:0}
 .fx-inner{position:absolute;left:0;top:0;width:0;height:0}

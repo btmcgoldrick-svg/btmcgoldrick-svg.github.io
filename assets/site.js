@@ -11,7 +11,10 @@
     root.style.setProperty('--sxm', Math.max(1, w / zm / 320));
     root.style.setProperty('--vhd', innerHeight / zd);   // window height in desktop-canvas units
     root.style.setProperty('--vhm', innerHeight / zm);   // window height in phone-canvas units
-    root.style.setProperty('--pshift', (innerHeight / zm / 2 - 346) + 'px');   // phone popups follow the centred wordmark
+    var hl = innerHeight * 0.07;   // homepage: everything sits a little above the window's centre
+    root.style.setProperty('--hl', hl + 'px');
+    root.style.setProperty('--hld', hl / zd);
+    root.style.setProperty('--pshift', ((innerHeight / 2 - hl) / zm - 346) + 'px');   // phone popups follow the wordmark
   }
   zoom();
   addEventListener('resize', zoom);
