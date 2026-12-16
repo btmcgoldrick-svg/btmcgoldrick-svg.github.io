@@ -18,12 +18,20 @@
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* menu: the current-section window pops open after a menu click */
-  try {
-    if (sessionStorage.getItem('navpop')) { sessionStorage.removeItem('navpop'); document.body.classList.add('nav-pop'); }
-  } catch (e) {}
-  document.querySelectorAll('.topnav a[href^="/"]').forEach(function (a) {
-    a.addEventListener('click', function () { try { sessionStorage.setItem('navpop', '1'); } catch (e) {} });
+  /* menu: the folder opens into the site menu; click again (or Esc) to close it */
+  document.querySelectorAll('.nav-tog').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var nav = b.closest('.topnav'), open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.topnav.open').forEach(function (n) {
+      n.classList.remove('open');
+      n.querySelector('.nav-tog').setAttribute('aria-expanded', 'false');
+    });
   });
   var EASE = { 'ease-out': 'ease-out', 'ease-in': 'ease-in', 'ease-both': 'ease-in-out', 'linear': 'linear', 'ease': 'ease' };
 
