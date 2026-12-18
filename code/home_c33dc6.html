@@ -1,0 +1,190 @@
+<div aria-label="Brendan trademark wordmark" id="btmLockup" class="btm-lockup">
+  <img alt="Brendan" class="word brendan base">
+  <img alt="tm" class="word tm base">
+
+  <img aria-hidden="true" class="clone brendan">
+  <img aria-hidden="true" class="clone brendan">
+  <img aria-hidden="true" class="clone tm">
+  <img aria-hidden="true" class="clone tm">
+</div>
+
+<style>
+  .btm-lockup{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden; 
+  }
+
+  .btm-lockup img{
+    position:absolute;
+    top:50%;
+    pointer-events:none;
+    user-select:none;
+    height:auto;
+  }
+
+  
+  .btm-lockup .brendan{
+    left:0;
+    transform:translateY(-50%);
+    width:60%;          
+  }
+
+  .btm-lockup .tm{
+    left:50%;           
+    top:22%;
+    width:30%;
+    transform:translateY(-50%);
+  }
+
+  .base{ z-index:1; }
+
+  .clone{
+    z-index:2;
+    opacity:0;
+    mix-blend-mode:screen;
+    filter:contrast(1.25) saturate(1.25);
+  }
+
+  .btm-lockup.glitching .clone{
+    opacity:0.85;
+  }
+
+  @keyframes jitterB{
+    0%{transform:translateY(-50%)}
+    25%{transform:translate(3px, calc(-50% - 2px))}
+    50%{transform:translate(-4px, calc(-50% + 1px))}
+    75%{transform:translate(2px, calc(-50% + 3px))}
+    100%{transform:translateY(-50%)}
+  }
+
+  @keyframes jitterTm{
+    0%{transform:translateY(-50%)}
+    25%{transform:translate(2px, calc(-50% - 2px))}
+    50%{transform:translate(-3px, calc(-50% + 1px))}
+    75%{transform:translate(1px, calc(-50% + 3px))}
+    100%{transform:translateY(-50%)}
+  }
+
+  @keyframes slice{
+    0%{clip-path:inset(0 0 0 0)}
+    30%{clip-path:inset(15% 0 55% 0)}
+    60%{clip-path:inset(60% 0 20% 0)}
+    100%{clip-path:inset(0 0 0 0)}
+  }
+
+  .btm-lockup.glitching .clone.brendan{
+    animation:
+      jitterB 160ms steps(2,end) infinite,
+      slice 360ms steps(2,end) infinite;
+  }
+
+  .btm-lockup.glitching .clone.tm{
+    animation:
+      jitterTm 150ms steps(2,end) infinite,
+      slice 320ms steps(2,end) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .btm-lockup.glitching .clone{ animation:none; }
+  }
+</style>
+
+<script>
+(function(){
+  const lockup = document.getElementById("btmLockup");
+  if (!lockup) return;
+
+  const BRENDANS = [
+    "https://i.imgur.com/vuOp9b3.jpg",
+    "https://i.imgur.com/ttOKZWo.jpg",
+    "https://i.imgur.com/LRl9Sfw.jpg"
+  ];
+
+  const TMS = [
+    "https://i.imgur.com/m7Rsakj.jpg",
+    "https://i.imgur.com/CojvlJE.jpg",
+    "https://i.imgur.com/XFRq27E.jpg"
+  ];
+
+  const baseBrendan = lockup.querySelector(".brendan.base");
+  const baseTm = lockup.querySelector(".tm.base");
+  const cloneBrendans = lockup.querySelectorAll(".clone.brendan");
+  const cloneTms = lockup.querySelectorAll(".clone.tm");
+
+  let currentB = 0;
+  let currentT = 0;
+
+  function applyBrendan(b){
+    const src = BRENDANS[b];
+    baseBrendan.src = src;
+    cloneBrendans.forEach(img => img.src = src);
+  }
+
+  function applyTm(t){
+    const src = TMS[t];
+    baseTm.src = src;
+    cloneTms.forEach(img => img.src = src);
+  }
+
+  applyBrendan(currentB);
+  applyTm(currentT);
+
+  let brTimer = null;
+  let tmTimer = null;
+  let tmTimeout = null;
+
+  const BRENDAN_SWAP_MS = 70;
+  const TM_LAG_MS_MIN = 55;
+  const TM_LAG_MS_MAX = 130;
+  const TM_SWAP_MS = 95;
+
+  function startSwapping(){
+    brTimer = setInterval(() => {
+      currentB = Math.floor(Math.random() * BRENDANS.length);
+      applyBrendan(currentB);
+
+      const lag = TM_LAG_MS_MIN + Math.random() * (TM_LAG_MS_MAX - TM_LAG_MS_MIN);
+      clearTimeout(tmTimeout);
+      tmTimeout = setTimeout(() => {
+        currentT = Math.floor(Math.random() * TMS.length);
+        applyTm(currentT);
+      }, lag);
+    }, BRENDAN_SWAP_MS);
+
+    tmTimer = setInterval(() => {
+      currentT = Math.floor(Math.random() * TMS.length);
+      applyTm(currentT);
+    }, TM_SWAP_MS);
+  }
+
+  function stopSwapping(){
+    clearInterval(brTimer); brTimer = null;
+    clearInterval(tmTimer); tmTimer = null;
+    clearTimeout(tmTimeout); tmTimeout = null;
+  }
+
+  function glitchBurst(duration){
+    lockup.classList.add("glitching");
+    startSwapping();
+
+    setTimeout(() => {
+      lockup.classList.remove("glitching");
+      stopSwapping();
+      applyBrendan(currentB);
+      applyTm(currentT);
+    }, duration);
+  }
+
+  glitchBurst(1200);
+
+  (function schedule(){
+    const next = 1800 + Math.random() * 2600; // more frequent than before
+    setTimeout(() => {
+      glitchBurst(260 + Math.random() * 520);
+      schedule();
+    }, next);
+  })();
+})();
+</script>
